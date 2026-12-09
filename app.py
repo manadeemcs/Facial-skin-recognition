@@ -10,123 +10,119 @@ import torch
 from inference import gradcam, load_bundle, rgb
 
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
+# =========================================================
+# 1. PAGE CONFIGURATION
+# =========================================================
 
 st.set_page_config(
-    page_title="SkinSight AI | Skin Analysis",
-    page_icon="",
+    page_title="SkinSight AI | Facial Skin Analysis",
+    page_icon="🔬",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
 
-# --------------------------------------------------
-# CUSTOM DESIGN
-# --------------------------------------------------
+# =========================================================
+# 2. CUSTOM CSS
+# =========================================================
 
 st.markdown("""
 <style>
 
-/* Main application */
 .stApp {
     background: #F7F8F4;
-    color: #23382F;
+    color: #263B30;
 }
 
 .block-container {
     max-width: 1150px;
     padding-top: 2rem;
-    padding-bottom: 4rem;
+    padding-bottom: 3rem;
 }
 
-/* Typography */
 h1, h2, h3 {
     color: #193B2D !important;
-    font-family: 'Arial', sans-serif;
 }
 
-p, label {
-    color: #53645A;
+p {
+    color: #657369;
 }
 
-/* Hero section */
 .hero {
-    background: linear-gradient(120deg, #183D2D, #315C45);
+    background: linear-gradient(120deg, #183D2D, #42694F);
     padding: 42px;
     border-radius: 22px;
-    color: white;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .hero h1 {
     color: white !important;
-    font-size: 38px;
-    font-weight: 750;
-    margin-bottom: 10px;
+    font-size: 40px;
+    font-weight: 800;
+    margin: 10px 0;
 }
 
 .hero p {
-    color: #DCE9DF;
-    font-size: 16px;
+    color: #E0EADF;
+    font-size: 15px;
     margin-bottom: 0;
 }
 
 .hero-tag {
     display: inline-block;
-    background: rgba(255,255,255,0.13);
+    background: rgba(255,255,255,0.14);
+    color: #E8F1E8;
     padding: 7px 13px;
-    border-radius: 20px;
-    color: #E5F2E7;
-    font-size: 12px;
-    margin-bottom: 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
 }
 
-/* Section headings */
+.notice {
+    background: #EEF3EB;
+    border-left: 4px solid #527D60;
+    padding: 15px 19px;
+    border-radius: 9px;
+    margin-bottom: 28px;
+}
+
+.notice strong {
+    color: #315C45;
+}
+
+.notice p {
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
 .section-title {
     font-size: 23px;
-    font-weight: 700;
+    font-weight: 750;
     color: #193B2D;
-    margin-top: 25px;
+    margin-top: 28px;
     margin-bottom: 5px;
 }
 
 .section-subtitle {
     font-size: 14px;
     color: #829087;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
-/* Cards */
 div[data-testid="stVerticalBlockBorderWrapper"] {
     background: #FFFFFF;
     border: 1px solid #E5EBE4;
     border-radius: 17px;
+    padding: 8px;
 }
 
-/* Upload area */
 div[data-testid="stFileUploader"] {
     background: #FFFFFF;
     border: 1px dashed #A7BDAA;
-    border-radius: 16px;
+    border-radius: 15px;
     padding: 15px;
 }
 
-/* Buttons */
-.stButton button {
-    background: #315C45;
-    color: white;
-    border-radius: 10px;
-    border: none;
-}
-
-.stButton button:hover {
-    background: #193B2D;
-    color: white;
-}
-
-/* Metric styling */
 div[data-testid="stMetric"] {
     background: #F0F5EF;
     border: 1px solid #E0EADF;
@@ -142,17 +138,26 @@ div[data-testid="stMetricValue"] {
     color: #193B2D;
 }
 
-/* Progress bars */
 .stProgress > div > div > div {
     background-color: #527D60;
 }
 
-/* Divider */
+.stButton button {
+    background: #315C45;
+    color: white;
+    border-radius: 10px;
+    border: none;
+}
+
+.stButton button:hover {
+    background: #193B2D;
+    color: white;
+}
+
 hr {
     border-color: #E3E9E1;
 }
 
-/* Footer */
 .footer {
     text-align: center;
     color: #89968B;
@@ -160,7 +165,6 @@ hr {
     padding-top: 30px;
 }
 
-/* Hide default decoration */
 #MainMenu {
     visibility: hidden;
 }
@@ -173,48 +177,42 @@ footer {
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# HERO
-# --------------------------------------------------
+# =========================================================
+# 3. HERO SECTION
+# =========================================================
 
 st.markdown("""
 <div class="hero">
     <div class="hero-tag">ARTIFICIAL INTELLIGENCE · DEEP LEARNING</div>
     <h1>SkinSight AI</h1>
     <p>
-        Explore facial skin image classification powered by
+        Intelligent facial skin image classification powered by
         EfficientNet-B0 deep learning technology.
     </p>
 </div>
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# INFORMATION
-# --------------------------------------------------
+# =========================================================
+# 4. EDUCATIONAL DISCLAIMER
+# =========================================================
 
 st.markdown("""
-<div style="
-background:#EEF3EB;
-border-left:4px solid #527D60;
-padding:15px 19px;
-border-radius:9px;
-margin-bottom:28px;
-">
-<b style="color:#315C45;">Educational demonstration</b>
-<p style="margin:5px 0 0 0;font-size:13px;">
-This AI application is not a medical diagnostic tool.
-Predictions should not replace professional medical assessment.
-The model assigns every image to one of its trained classes,
-so unrelated images may also receive high confidence scores.
-</p>
+<div class="notice">
+    <strong>Educational AI Demonstration</strong>
+    <p>
+        This application is not a medical diagnostic tool.
+        Predictions should not replace professional medical assessment.
+        The model assigns every image to one of its trained classes.
+        Unrelated images may also receive high confidence scores.
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# MODEL LOADING
-# --------------------------------------------------
+# =========================================================
+# 5. LOAD TRAINED MODEL
+# =========================================================
 
 @st.cache_resource
 def resources():
@@ -225,46 +223,61 @@ try:
     model, labels, transform = resources()
 
 except (OSError, ValueError, RuntimeError, TypeError, KeyError) as error:
-    st.error(f"Unable to load the model: {error}")
+    st.error(f"Unable to load the trained model: {error}")
     st.stop()
 
 
-# --------------------------------------------------
-# IMAGE UPLOAD
-# --------------------------------------------------
-
-st.markdown('<div class="section-title">01 — Upload an image</div>',
-            unsafe_allow_html=True)
+# =========================================================
+# 6. IMAGE UPLOAD
+# =========================================================
 
 st.markdown(
-    '<div class="section-subtitle">Choose a clear facial skin photograph to begin analysis.</div>',
+    '<div class="section-title">01 — Upload an image</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="section-subtitle">'
+    'Upload a clear facial skin photograph to begin analysis.'
+    '</div>',
     unsafe_allow_html=True
 )
 
 upload = st.file_uploader(
-    "Upload facial photograph",
+    "Choose your facial photograph",
     type=["jpg", "jpeg", "png"],
-    help="JPEG or PNG, maximum 10 MB."
+    help="JPEG or PNG images up to 10 MB."
 )
 
 
 if upload:
 
-    # Validate image
+    # =====================================================
+    # 7. IMAGE VALIDATION
+    # =====================================================
+
     try:
         if upload.size > 10 * 1024**2:
-            raise ValueError("File exceeds 10 MB.")
+            raise ValueError("Image exceeds the 10 MB limit.")
 
         with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
+
+            warnings.simplefilter(
+                "error",
+                Image.DecompressionBombWarning
+            )
 
             with Image.open(io.BytesIO(upload.getvalue())) as im:
 
                 if im.format not in {"PNG", "JPEG"}:
-                    raise ValueError("Only JPEG and PNG images are accepted.")
+                    raise ValueError(
+                        "Please upload a JPEG or PNG image."
+                    )
 
                 if im.width * im.height > 24_000_000:
-                    raise ValueError("Image exceeds 24 megapixels.")
+                    raise ValueError(
+                        "Image exceeds 24 megapixels."
+                    )
 
                 im.verify()
 
@@ -283,18 +296,13 @@ if upload:
         st.stop()
 
 
-    # --------------------------------------------------
-    # IMAGE AND PREDICTION
-    # --------------------------------------------------
-
-    st.markdown("---")
-
-    st.markdown(
-        '<div class="section-title">02 — Analysis results</div>',
-        unsafe_allow_html=True
-    )
+    # =====================================================
+    # 8. MODEL PREDICTION
+    # =====================================================
 
     batch = transform(photo).unsqueeze(0)
+
+    model.eval()
 
     with torch.no_grad():
         scores = model(batch).softmax(1)[0].tolist()
@@ -305,9 +313,25 @@ if upload:
         name="Model probability"
     ).sort_values(ascending=False)
 
+    predicted_class = ranked.index[0]
+    confidence = float(ranked.iloc[0])
 
-    # Main results layout
-    left, right = st.columns([1, 1.25], gap="large")
+
+    # =====================================================
+    # 9. ANALYSIS RESULTS
+    # =====================================================
+
+    st.markdown("---")
+
+    st.markdown(
+        '<div class="section-title">02 — Analysis results</div>',
+        unsafe_allow_html=True
+    )
+
+    left, right = st.columns(
+        [1, 1.2],
+        gap="large"
+    )
 
     with left:
 
@@ -331,32 +355,22 @@ if upload:
 
             st.markdown("**AI prediction**")
 
-            predicted_class = ranked.index[0]
-            confidence = float(ranked.iloc[0])
+            # Single-line HTML prevents Streamlit from
+            # interpreting the HTML as a Markdown code block.
+
+            prediction_card = (
+                f'<div style="background:#EEF4EC;'
+                f'padding:22px;border-radius:14px;margin:10px 0;">'
+                f'<div style="color:#718376;font-size:12px;'
+                f'text-transform:uppercase;letter-spacing:1px;">'
+                f'PREDICTED CLASS</div>'
+                f'<div style="color:#193B2D;font-size:30px;'
+                f'font-weight:750;margin-top:8px;">'
+                f'{predicted_class}</div></div>'
+            )
 
             st.markdown(
-                f"""
-                <div style="
-                    background:#EEF4EC;
-                    padding:22px;
-                    border-radius:14px;
-                    margin:10px 0;
-                ">
-                    <div style="
-                        color:#718376;
-                        font-size:12px;
-                        text-transform:uppercase;
-                        letter-spacing:1px;
-                    ">Predicted class</div>
-
-                    <div style="
-                        color:#193B2D;
-                        font-size:30px;
-                        font-weight:750;
-                        margin-top:8px;
-                    ">{predicted_class}</div>
-                </div>
-                """,
+                prediction_card,
                 unsafe_allow_html=True
             )
 
@@ -367,27 +381,30 @@ if upload:
 
             st.caption(
                 "Confidence represents the model's softmax output, "
-                "not a measure of diagnostic certainty."
+                "not diagnostic certainty."
             )
 
 
-    # --------------------------------------------------
-    # TOP 3 PREDICTIONS
-    # --------------------------------------------------
+    # =====================================================
+    # 10. TOP 3 PREDICTIONS
+    # =====================================================
 
     st.markdown(
-        '<div class="section-title">03 — Prediction breakdown</div>',
+        '<div class="section-title">'
+        '03 — Prediction breakdown</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
-        '<div class="section-subtitle">Comparison of the model probabilities.</div>',
+        '<div class="section-subtitle">'
+        'Compare the probabilities assigned to each trained class.'
+        '</div>',
         unsafe_allow_html=True
     )
 
-    top_predictions = ranked.head(3)
-
-    for index, (name, value) in enumerate(top_predictions.items()):
+    for index, (name, value) in enumerate(
+        ranked.head(3).items()
+    ):
 
         col1, col2 = st.columns([3, 1])
 
@@ -396,28 +413,30 @@ if upload:
 
         with col2:
             st.markdown(
-                f"<div style='text-align:right;color:#315C45;"
-                f"font-weight:700;'>{value:.1%}</div>",
+                f"<div style='text-align:right;"
+                f"color:#315C45;font-weight:700;'>"
+                f"{value:.1%}</div>",
                 unsafe_allow_html=True
             )
 
         st.progress(float(value))
 
 
-    # --------------------------------------------------
-    # GRAD-CAM
-    # --------------------------------------------------
+    # =====================================================
+    # 11. GRAD-CAM VISUALIZATION
+    # =====================================================
 
     st.markdown("---")
 
     st.markdown(
-        '<div class="section-title">04 — Model visualization</div>',
+        '<div class="section-title">'
+        '04 — Model visualization</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
         '<div class="section-subtitle">'
-        'Explore the regions influencing the model prediction.'
+        'Explore image regions influencing the model prediction.'
         '</div>',
         unsafe_allow_html=True
     )
@@ -426,7 +445,9 @@ if upload:
 
         try:
 
-            with st.spinner("Generating visualization..."):
+            with st.spinner(
+                "Generating model visualization..."
+            ):
 
                 heatmap = gradcam(
                     model,
@@ -443,45 +464,46 @@ if upload:
                 use_container_width=True
             )
 
-        except (RuntimeError, ValueError, AttributeError) as error:
+        except (
+            RuntimeError,
+            ValueError,
+            AttributeError
+        ) as error:
 
-            st.warning(f"Grad-CAM unavailable: {error}")
+            st.warning(
+                f"Grad-CAM unavailable: {error}"
+            )
 
 
 else:
 
-    st.markdown("""
-    <div style="
-        background:white;
-        border:1px solid #E5EBE4;
-        border-radius:17px;
-        padding:35px;
-        text-align:center;
-        margin-top:15px;
-    ">
-        <div style="
-            font-size:18px;
-            color:#315C45;
-            font-weight:700;
-        ">Ready for analysis</div>
+    # =====================================================
+    # 12. EMPTY STATE
+    # =====================================================
 
+    st.markdown("""
+    <div style="background:white;border:1px solid #E5EBE4;
+    border-radius:17px;padding:35px;text-align:center;
+    margin-top:15px;">
+        <div style="font-size:19px;color:#315C45;
+        font-weight:750;">Ready for analysis</div>
         <p style="color:#87958A;font-size:14px;">
             Upload a facial skin photograph above to explore
-            the model's predictions and visualizations.
+            predictions and model visualizations.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
+# =========================================================
+# 13. FOOTER
+# =========================================================
 
 st.markdown("""
 <div class="footer">
     <hr>
     <b>SkinSight AI</b><br>
     EfficientNet-B0 · PyTorch · Streamlit<br>
-    Educational Deep Learning Project
+    Facial Skin Condition Recognition Project
 </div>
 """, unsafe_allow_html=True)
