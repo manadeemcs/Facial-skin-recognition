@@ -1,0 +1,39 @@
+{
+  "architecture": "efficientnet_b0",
+  "classes": [
+    "Acne",
+    "Wrinkles"
+  ],
+  "input_size": 160,
+  "preprocessing": {
+    "preset": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+    "transform": "ImageClassification(\n    crop_size=[160]\n    resize_size=[183]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)",
+    "input_size": 160,
+    "color": "EXIF-corrected RGB"
+  },
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.2+cu132",
+  "selection_rule": {
+    "f1_tolerance": 0.01,
+    "accuracy_tolerance": 0.01,
+    "size_weight": 0.5
+  },
+  "winner": {
+    "architecture": "efficientnet_b0",
+    "stage": "fine",
+    "best_epoch": 2,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "accuracy": 1.0,
+    "parameters": 4010110,
+    "trainable": 3158302,
+    "size_mb": 16.338351,
+    "latency_ms": 56.9812999456,
+    "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "seconds": 26.580665,
+    "configuration": "{\"seed\": 42, \"size\": 160, \"batch\": 8, \"epochs\": {\"frozen\": 3, \"fine\": 4}, \"lr\": {\"frozen\": 0.001, \"fine\": 0.0001}, \"patience\": 3, \"mixed\": true, \"class_weights\": true, \"fractions\": [0.7, 0.15, 0.15], \"smoke_only\": false, \"plan\": [[\"efficientnet_b0\", \"frozen\"], [\"efficientnet_b0\", \"fine\"], [\"mobilenet_v2\", \"frozen\"], [\"mobilenet_v2\", \"fine\"]], \"selection\": {\"f1_tolerance\": 0.01, \"accuracy_tolerance\": 0.01, \"size_weight\": 0.5}}",
+    "cost": 1.0
+  },
+  "latency_method": "Batch 1 forward only, 3 warm-ups then median of 10 synchronized calls"
+}

@@ -1,0 +1,46 @@
+{
+  "classes": [
+    "Acne",
+    "Wrinkles"
+  ],
+  "index_to_class": {
+    "0": "Acne",
+    "1": "Wrinkles"
+  },
+  "class_to_index": {
+    "Acne": 0,
+    "Wrinkles": 1
+  },
+  "preprocessing": {
+    "preset": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+    "transform": "ImageClassification(\n    crop_size=[160]\n    resize_size=[183]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)",
+    "input_size": 160,
+    "color": "EXIF-corrected RGB"
+  },
+  "mappings": [
+    {
+      "source": "jhirshaikh/skin-assessment-dataset",
+      "label": "acne",
+      "canonical": "Acne",
+      "rationale": "Reviewed facial images from the source acne category."
+    },
+    {
+      "source": "ahmedismaiil/skin-issues-version-2-dataset-balanced",
+      "label": "acne",
+      "canonical": "Acne",
+      "rationale": "Same acne category on reviewed facial images."
+    },
+    {
+      "source": "jhirshaikh/skin-assessment-dataset",
+      "label": "wrinkle",
+      "canonical": "Wrinkles",
+      "rationale": "Facial wrinkles on reviewed source examples."
+    },
+    {
+      "source": "ahmedismaiil/skin-issues-version-2-dataset-balanced",
+      "label": "wrinkles",
+      "canonical": "Wrinkles",
+      "rationale": "Same facial wrinkle category; plural source label."
+    }
+  ]
+}
